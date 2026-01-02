@@ -1,0 +1,57 @@
+version: "3.1"
+
+rules:
+  - rule: test_greet_rule
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: test_goodbye_rule
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: test_bot_challenge_rule
+    steps:
+      - intent: bot_challenge
+      - action: utter_iamabot
+
+  - rule: test_erasmus_info_rule
+    steps:
+      - intent: ask_erasmus_info
+      - action: utter_erasmus_overview
+
+  - rule: test_application_rule
+    steps:
+      - intent: ask_application_process
+      - action: utter_application_process
+
+  - rule: test_finances_rule
+    steps:
+      - intent: ask_finances
+      - action: action_budget_calculator
+
+  - rule: test_duration_rule
+    steps:
+      - intent: ask_duration
+      - action: utter_duration_options
+
+  - rule: test_housing_rule
+    steps:
+      - intent: ask_housing
+      - action: utter_housing_info
+
+  - rule: test_visa_rule
+    steps:
+      - intent: ask_visa_requirements
+      - action: utter_visa_requirements
+
+  - rule: test_language_rule
+    steps:
+      - intent: ask_language_requirements
+      - action: utter_language_requirements
+
+  - rule: test_academics_rule
+    steps:
+      - intent: ask_academics
+      - action: utter_academics

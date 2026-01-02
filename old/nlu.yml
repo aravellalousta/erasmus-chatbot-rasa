@@ -1,0 +1,73 @@
+# nlu.yml
+# VERSION 8.0 - FINAL
+# This data is clean and consistent with the domain.
+
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - good morning
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+
+- intent: affirm
+  examples: |
+    - yes
+    - indeed
+    - of course
+    - that sounds good
+
+- intent: deny
+  examples: |
+    - no
+    - never
+    - I don't think so
+    - no way
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - are you a human?
+    
+- intent: thank_you
+  examples: |
+    - thanks
+    - thank you
+    - much appreciated
+
+- intent: ask_cultural_info
+  examples: |
+    - Tell me about the culture in [Spain](country)
+    - What are the customs in [Germany](country)?
+    - How do people greet each other in [Italy](country)?
+    - talk about [France](country) culture
+
+- intent: find_university
+  examples: |
+    - Which universities can I go to in [Germany](country)?
+    - Find universities in [France](country)
+    - show me universities in [Spain](country)
+
+- intent: ask_cost_of_living
+  examples: |
+    - How much does it cost to live in [Italy](country)?
+    - What is the cost of living in [Germany](country)?
+    - living cost in [Spain](country)
+
+- intent: express_excitement
+  examples: |
+    - I'm so excited to go!
+    - I can't wait to travel.
+
+- intent: express_anxiety
+  examples: |
+    - I'm nervous about moving.
+    - I'm a bit worried.

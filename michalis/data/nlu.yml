@@ -1,0 +1,274 @@
+version: '3.1'
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hello there
+    - good morning
+    - good evening
+    - moin
+    - hey there
+    - goodmorning
+    - goodevening
+    - good afternoon
+    - what's up
+
+- intent: goodbye
+  examples: |
+    - cu
+    - good by
+    - cee you later
+    - good night
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+    - thanks and bye
+    - ok thanks bye
+
+- intent: affirm
+  examples: |
+    - yes
+    - y
+    - indeed
+    - of course
+    - that sounds good
+    - correct
+    - yeah
+    - yep
+    - sure
+    - absolutely
+    - for sure
+    - okay, so about the application
+    - right, back to the application
+    - yes, continue with that
+    - okay let's get back to it
+    - sure, about that topic
+    - okay, so about the application
+    - sure, let's talk about finances
+    - yes please continue
+    - ok
+
+- intent: deny
+  examples: |
+    - no
+    - n
+    - never
+    - I don't think so
+    - don't like that
+    - no way
+    - not really
+    - nope
+    - no thanks
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - are you a human?
+    - am I talking to a bot?
+    - am I talking to a human?
+    - what are you?
+
+- intent: ask_erasmus_info
+  examples: |
+    - what is erasmus
+    - tell me about erasmus
+    - erasmus program information
+    - what is erasmus plus
+    - explain erasmus
+    - erasmus overview
+    - what does erasmus offer
+    - erasmus program details
+
+- intent: ask_eligibility
+  examples: |
+    - am I eligible for erasmus
+    - erasmus eligibility requirements
+    - who can apply for erasmus
+    - erasmus eligibility criteria
+    - can I apply for erasmus
+    - what are the requirements
+    - eligibility for erasmus plus
+    - what do I need to be eligible
+
+- intent: ask_application_process
+  examples: |
+    - how to apply for erasmus
+    - erasmus application process
+    - application steps
+    - how do I apply
+    - erasmus application procedure
+    - when to apply for erasmus
+    - application deadline
+    - how to get erasmus scholarship
+    - okay, so about the application process
+    - right, so how do I apply
+    - back to the application steps
+    - continue with application info
+
+- intent: ask_countries
+  examples: |
+    - which countries participate in erasmus
+    - erasmus countries list
+    - where can I study with erasmus
+    - participating countries
+    - erasmus destinations
+    - available countries
+    - countries in erasmus program
+    - what are the country options
+
+- intent: ask_country_info
+  examples: |
+    - tell me about [Germany](country)
+    - information about [Spain](country)
+    - what's it like in [France](country)
+    - [Italy](country) information
+    - studying in [Netherlands](country)
+    - about [Sweden](country)
+    - [Portugal](country) details
+    - [Poland](country) info
+    - culture in [Czech Republic](country)
+    - living in [Austria](country)
+    - what's the weather like in [Germany](country)
+    - cost of living in [Spain](country)
+    - universities in [France](country)
+    - culture in [Italy](country)
+    - food in [Netherlands](country)
+    - nightlife in [Sweden](country)
+    - transportation in [Portugal](country)
+    - work opportunities in [Poland](country)
+    - healthcare in [Czech Republic](country)
+    - safety in [Austria](country)
+    - student life in [Germany](country)
+    - internships in [Spain](country)
+    - Sorry, I meant [Italy](country)
+    - No, I said [Poland](country)
+    - what about [France](country)
+
+- intent: ask_language_requirements
+  examples: |
+    - language requirements for erasmus
+    - do I need to speak the local language
+    - language level required
+    - english courses available
+    - language support
+    - language certificate needed
+    - OLS language course
+    - what about language?
+
+- intent: ask_finances
+  examples: |
+    - erasmus funding
+    - how much money do I get
+    - erasmus grant amount
+    - financial support
+    - scholarship money
+    - erasmus stipend
+    - monthly allowance
+    - funding for living costs
+    - additional scholarships available
+    - living expenses breakdown
+    - cheapest countries to study
+    - most expensive destinations
+    - budget planning tips
+    - money transfer options
+    - student loans for erasmus
+    - financial aid options
+    - how much would I spend in [six months](duration)?
+    - what's a [low](budget_range) budget for Portugal?
+    - show me a [medium](budget_range) cost estimate
+    - can I live on a [high](budget_range) budget in France
+    - what does a [low](budget_range) spending plan look like
+    - What are the living expenses?
+    - Are there any other scholarships I can get?
+
+- intent: ask_duration
+  examples: |
+    - how long can I study abroad
+    - erasmus duration
+    - length of stay
+    - minimum stay period
+    - maximum duration
+    - semester or year abroad
+    - time limit for erasmus
+    - can I go for [one semester](duration)?
+    - is it possible to stay for [10 months](duration)?
+
+- intent: ask_academics
+  examples: |
+    - academic requirements
+    - credits needed
+    - ECTS credits
+    - learning agreement
+    - course recognition
+    - academic standing required
+    - grades needed for erasmus
+    - course recognition process
+    - grade conversion system
+    - thesis abroad options
+    - research opportunities
+    - academic calendar differences
+    - exam periods
+    - library access
+    - academic support services
+    - are there requirements for [master](academic_level) students?
+    - what about for a [bachelor](academic_level) degree?
+    - how does it work for a [phd](academic_level) candidate?
+    - I am a [bachelor](academic_level) student, what do i need to know
+    - Okay, and can you explain the Learning Agreement part more?
+
+- intent: ask_housing
+  examples: |
+    - accommodation for erasmus students
+    - housing options
+    - student dormitories
+    - where to live
+    - erasmus housing
+    - finding accommodation
+    - cost of housing
+    - student residence
+    - How hard is it to find housing there?
+    - how would I find a place to live?
+
+- intent: ask_visa_requirements
+  examples: |
+    - do I need a visa
+    - visa requirements
+    - residence permit
+    - travel documents
+    - visa for erasmus
+    - entry requirements
+    - passport needed
+    - immigration requirements
+    - And what about the visa for that?
+
+- intent: ask_field_specific
+  examples: |
+    - best countries for [engineering](field_of_study)
+    - where to study [business](field_of_study)
+    - [medicine](field_of_study) programs in Europe
+    - [arts](field_of_study) schools recommendations
+    - [computer science](field_of_study) universities
+    - [law](field_of_study) programs abroad
+    - [psychology](field_of_study) courses
+    - [economics](field_of_study) schools
+    - studying [architecture](field_of_study) in Europe
+    - [environmental science](field_of_study) programs
+
+- intent: ask_practical_info
+  examples: |
+    - can I work while studying
+    - part time job opportunities
+    - student discounts available
+    - opening bank account
+    - getting phone plan
+    - student insurance
+    - emergency contacts
+    - what to pack
+    - cultural shock preparation
+    - making friends abroad

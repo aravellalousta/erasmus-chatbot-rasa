@@ -1,0 +1,335 @@
+version: "3.1"
+
+stories:
+  - story: happy path
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: ask_erasmus_info
+      - action: utter_erasmus_overview
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: practical information
+    steps:
+      - intent: ask_housing
+      - action: utter_housing_info
+      - intent: ask_visa_requirements
+      - action: utter_visa_requirements
+
+  - story: bot challenge is handled gracefully
+    steps:
+      - intent: ask_application_process
+      - action: utter_application_process
+      - intent: bot_challenge
+      - action: utter_iamabot
+      - intent: affirm # User acknowledges bot, then bot gets back on track
+      - action: utter_application_process
+
+  - story: eligibility inquiry with affirm
+    steps:
+      - intent: ask_eligibility
+      - action: utter_eligibility
+      - intent: affirm
+      - action: utter_happy_to_help
+      - action: utter_application_process
+
+  - story: eligibility inquiry with deny
+    steps:
+      - intent: ask_eligibility
+      - action: utter_eligibility
+      - intent: deny
+      - action: utter_offer_help_elsewhere
+
+  # --- Stories for Country Guidance Flow (Most important for previous conflict) ---
+
+  # Scenario 1: User asks for countries, bot lists, then bot asks for specific, user AFFIRMS.
+  # This sequence leads to country info and then prompt for more info.
+  - story: proactive country guidance - AFFIRM PATH
+    steps:
+      - intent: ask_countries
+      - action: utter_countries_list
+      - user: |
+          yes
+        intent: affirm
+      - action: utter_ask_which_country # Bot clarifies "Which country?"
+      - user: |
+          tell me about Germany
+        intent: ask_country_info
+        entities:
+          - entity: country
+            value: Germany
+      - action: action_get_country_info
+      - slot_was_set:
+          - country: Germany
+      - action: utter_ask_more_info_country
+
+  # Scenario 2: User asks for countries, bot lists, then bot asks for specific, user DENIES.
+  - story: proactive country guidance - DENY PATH
+    steps:
+      - intent: ask_countries
+      - action: utter_countries_list
+      - user: |
+          no
+        intent: deny
+      - action: utter_offer_help_elsewhere
+
+  # Scenario 3: User asks for countries, bot lists, user DIRECTLY provides country without affirm/deny.
+  # This implies action_listen after utter_countries_list, then processes ask_country_info.
+  - story: user picks country directly after list
+    steps:
+      - intent: ask_countries
+      - action: utter_countries_list
+      - user: |
+          I'm interested in Germany
+        intent: ask_country_info
+        entities:
+          - country: "Germany"
+      - action: action_get_country_info
+      - user: |
+          How hard is it to find housing there?
+        intent: ask_housing
+      - action: utter_housing_info
+
+  # Scenario 4: User asks for country info, bot offers more info, user affirms, asks about application and destination universities
+  - story: country info followed by application details and university query with slot filling
+    steps:
+      - user: |
+          Tell me about Germany
+        intent: ask_country_info
+        entities:
+          - country: "Germany"
+      - action: action_get_country_info
+      - slot_was_set:
+          - country: Germany
+      - action: utter_ask_more_info_country
+      - user: |
+          Yes
+        intent: affirm
+      - action: utter_application_process
+      - user: |
+          What are the destination universities?
+        intent: ask_destination_universities
+      - action: action_find_universities # This action checks slots internally
+      # Now the bot asks for missing info if needed (handled by action_find_universities)
+      # User provides field_of_study:
+      - user: |
+          engineering
+        intent: inform_field_of_study
+        entities:
+          - field_of_study: "engineering"
+      - action: action_find_universities # Run action again once slots are filled
+
+  # --- Stories for Direct Country Queries ---
+
+  - story: simple country query
+    steps:
+      - intent: ask_country_info
+        entities:
+          - country: "Germany"
+      - action: action_get_country_info
+
+  - story: multiple country queries
+    steps:
+      - user: |
+          tell me about Spain
+        intent: ask_country_info
+        entities:
+          - entity: country
+            value: Spain
+      - action: action_get_country_info
+      - slot_was_set:
+          - country: Spain
+      - user: |
+          what about France
+        intent: ask_country_info
+        entities:
+          - entity: country
+            value: France
+      - action: action_get_country_info
+      - slot_was_set:
+          - country: France
+
+  - story: user corrects country
+    steps:
+      - user: |
+          Tell me about Spain
+        intent: ask_country_info
+        entities:
+          - country: "Spain"
+      - action: action_get_country_info
+      - user: |
+          Sorry, I meant Italy
+        intent: ask_country_info
+        entities:
+          - country: "Italy"
+      - action: action_get_country_info
+      - slot_was_set:
+          - country: Italy
+
+  # --- Stories for Finance-Related Flows ---
+
+  # Scenario 1: User asks for finances without country, bot asks, user provides country.
+  - story: clarification flow for missing country - finances
+    steps:
+      - user: |
+          What are the living expenses?
+        intent: ask_finances
+      - action: utter_ask_which_country # Bot asks for country
+      - user: |
+          For Germany
+        intent: ask_country_info
+        entities:
+          - country: "Germany"
+      - slot_was_set:
+          - country: Germany
+      - action: action_budget_calculator # Bot proceeds with calculator once country is known
+
+  # Scenario 2: User asks for finances, country is already known (e.g., from previous turn)
+  - story: user asks about different financial aspects (country known)
+    steps:
+      - user: |
+          Tell me about Germany
+        intent: ask_country_info
+        entities:
+          - country: "Germany"
+      - action: action_get_country_info
+      - slot_was_set:
+          - country: Germany # Ensure slot is set
+      - user: |
+          What's the grant amount there?
+        intent: ask_finances
+      - action: action_budget_calculator # Direct calculation because country is known
+
+  # Scenario 3: User asks about different financial aspects (multi-turn with country already clarified)
+  - story: follow-up financial questions after initial clarification
+    steps:
+      - user: |
+          What are the living expenses?
+        intent: ask_finances
+      - action: utter_ask_which_country
+      - user: |
+          For Spain
+        intent: ask_country_info
+        entities:
+          - country: "Spain"
+      - slot_was_set:
+          - country: "Spain"
+      - action: action_budget_calculator
+      - user: |
+          Are there any other scholarships I can get?
+        intent: ask_finances
+      - action: action_budget_calculator # The bot should run the calculator again
+
+  # --- Other General Conversation Flows ---
+
+  - story: natural conversation flow - country info to application
+    steps:
+      - user: |
+          hello
+        intent: greet
+      - action: utter_greet
+      - user: |
+          I want to know about studying in Germany
+        intent: ask_country_info
+        entities:
+          - country: "Germany"
+      - action: action_get_country_info
+      - user: |
+          that's helpful, what about the application process?
+        intent: ask_application_process
+      - action: utter_application_process
+
+  - story: user asks for more academic details
+    steps:
+      - user: |
+          What are the academic requirements?
+        intent: ask_academics
+      - action: utter_academics
+      - user: |
+          Okay, and can you explain the Learning Agreement part more?
+        intent: ask_academics # The intent is the same, but the user is asking for more detail
+      - action: utter_academics # The bot can provide the same general info, which is still helpful
+
+  - story: user asks about application then visa
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - user: |
+          How do I apply?
+        intent: ask_application_process
+      - action: utter_application_process
+      - user: |
+          And what about the visa for that?
+        intent: ask_visa_requirements # User immediately pivots to a related topic
+      - action: utter_visa_requirements
+
+  - story: user asks about duration and then housing
+    steps:
+      - user: |
+          How long can I go for?
+        intent: ask_duration
+      - action: utter_duration_options
+      - user: |
+          Okay, for a full year, how would I find a place to live?
+        intent: ask_housing # User connects two topics in their question
+      - action: utter_housing_info
+
+  - story: Field specific inquiry with country follow-up
+    steps:
+      - intent: ask_field_specific
+        entities:
+          - field_of_study: "engineering"
+      - action: action_course_finder
+      - user: |
+          what about in [Germany](country)?
+        intent: ask_country_info
+        entities:
+          - country: "Germany"
+      - action: action_get_country_info
+
+  - story: user is vague after getting country info
+    steps:
+      - user: |
+          Tell me about Germany
+        intent: ask_country_info
+        entities:
+          - country: "Germany"
+      - action: action_get_country_info
+      - user: |
+          Tell me more.
+        intent: affirm # Or a new 'ask_more' intent, but affirm can work
+      - action: utter_ask_more_info_country # Bot prompts for a specific topic
+      - user: |
+          The application process
+        intent: ask_application_process
+      - action: utter_application_process
+
+  - story: test_multiple_country_queries
+    steps:
+      - user: |
+          tell me about Spain
+        intent: ask_country_info
+        entities:
+          - entity: country
+            value: Spain
+      - action: action_get_country_info
+      - slot_was_set:
+          - country: Spain
+      - user: |
+          what about France
+        intent: ask_country_info
+        entities:
+          - entity: country
+            value: France
+      - action: action_get_country_info
+      - slot_was_set:
+          - country: France
+
+  - story: user provides both country and field of study at once
+    steps:
+      - intent: ask_universities
+        entities:
+          - country: "Germany"
+          - field_of_study: "engineering"
+      - action: action_find_universities

@@ -1,0 +1,38 @@
+# tests/test_stories.yml
+# VERSION 7.0 - FINAL
+# These test stories match the new, simplified, robust architecture.
+
+version: "3.1"
+
+stories:
+- story: Proactive suggestion path - user accepts
+  steps:
+  - user: "Tell me about customs in Spain"
+  - intent: ask_cultural_info
+  - action: action_get_cultural_info # This action now makes the suggestion
+  - user: "Yes please"
+  - intent: affirm
+  - action: utter_ask_erasmus_topic
+  - user: "Which universities are there?"
+  - intent: find_university
+  - action: action_find_university
+
+- story: Proactive suggestion path - user denies
+  steps:
+  - user: "What are the customs in Germany?"
+  - intent: ask_cultural_info
+  - action: action_get_cultural_info
+  - user: "No thanks"
+  - intent: deny
+  - action: utter_ask_what_next
+
+- story: User asks multiple questions
+  steps:
+  - user: "What is the cost of living in Italy?"
+  - intent: ask_cost_of_living
+  - action: action_get_cost_of_living
+  - user: "and what universities are in France"
+  - intent: find_university
+    entities:
+    - country: "France"
+  - action: action_find_university

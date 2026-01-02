@@ -1,0 +1,150 @@
+version: '3.1'
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - bot_challenge
+  - ask_erasmus_info
+  - ask_eligibility
+  - ask_application_process
+  - ask_countries
+  - ask_country_info
+  - ask_language_requirements
+  - ask_duration
+  - ask_housing
+  - ask_visa_requirements
+  - ask_field_specific
+  - ask_practical_info
+  - ask_finances
+  - ask_academics
+
+entities:
+  - country
+  - program_type
+  - duration
+  - field_of_study
+  - city
+  - budget_range
+  - academic_level
+
+slots:
+  country:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: country
+      conditions:
+      - active_loop: null # Only map if not in a form (more robust default)
+  program_type:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: program_type
+  field_of_study:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: field_of_study
+  budget_range:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: budget_range
+  academic_level:
+    type: categorical
+    values:
+      - bachelor
+      - master
+      - phd
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: academic_level
+  duration:
+    type: text
+    influence_conversation: false
+    mappings:
+    - type: from_entity
+      entity: duration
+
+responses:
+  utter_greet:
+  - text: "Hello! I'm your Erasmus information assistant. I can help you with information about Erasmus programs, participating countries, application processes, and more. How can I help you today?"
+
+  utter_goodbye:
+  - text: "Goodbye! Good luck with your Erasmus journey! 🎓✈️"
+
+  utter_iamabot:
+  - text: "I am an Erasmus information bot, powered by Rasa. I'm here to help you with all your questions about studying abroad through Erasmus programs."
+
+  utter_erasmus_overview:
+  - text: "Erasmus+ is the EU's program to support education, training, youth and sport in Europe. For students, it offers opportunities to study abroad at partner universities for 3-12 months. The program covers 33 countries and provides funding support, academic credit transfer, and cultural exchange experiences."
+
+  utter_eligibility:
+  - text: "To be eligible for Erasmus+, you must: 1) Be enrolled at a higher education institution that has an Erasmus Charter, 2) Have completed at least one year of studies, 3) Be a citizen of an EU country or have permanent residence, 4) Meet your home institution's academic requirements. Some programs also accept students from partner countries outside the EU."
+
+  utter_application_process:
+  - text: "The Erasmus application process typically involves: 1) Contact your international office, 2) Choose destination universities, 3) Submit application with transcripts and motivation letter, 4) Get nominated by your home institution, 5) Apply directly to host university, 6) Arrange learning agreement, 7) Complete pre-departure preparations. Deadlines are usually in February-March for autumn departures."
+
+  utter_countries_list:
+  - text: "Erasmus+ program countries include all 27 EU member states plus: Iceland, Liechtenstein, North Macedonia, Norway, Serbia, and Turkey. Popular destinations include Germany, Spain, France, Italy, and Portugal. Did any particular one catch your eye, or would you like me to tell you more about a specific country?"
+  
+  utter_language_requirements:
+  - text: "Language requirements vary by country and university. Many courses are offered in English, especially at master's level. Some require B2 level proficiency. The Online Language Support (OLS) platform provides free language courses to Erasmus students. Many students also take intensive language courses before or during their stay."
+
+  utter_duration_options:
+  - text: "Erasmus study periods can last from 3 to 12 months. Most students choose one semester (3-5 months) or a full academic year (9-10 months). You can also do multiple shorter stays in different countries, but the total cannot exceed 12 months per study cycle (bachelor's, master's, PhD)."
+
+  utter_academics:
+  - text: "Academically, you must maintain good standing at your home university and complete a 'Learning Agreement' that outlines the courses you'll take abroad. You typically need to earn 15-30 ECTS credits per semester. These credits are then recognized by your home university. The grade conversion system and thesis options vary, so it's best to check with your academic advisor."
+
+  utter_housing_info:
+  - text: "Housing options include: university dormitories (often cheapest), shared apartments with other students, homestays with local families, or private studios. Many universities guarantee accommodation for Erasmus students. Costs vary widely by country and city. Book early as demand is high, especially in popular destinations."
+
+  utter_visa_requirements:
+  - text: "EU citizens don't need visas for Erasmus in EU countries - just a valid ID or passport. Non-EU citizens may need student visas or residence permits. Check requirements with the host country's embassy. Some countries require registration with local authorities upon arrival. Your home university's international office can provide specific guidance."
+
+  utter_ask_more_info_country:
+  - text: "Was this helpful? Would you like to know about specific universities in {country} or perhaps the application process for studying there?"
+
+  utter_offer_help_elsewhere:
+  - text: "Alright, no problem. What else can I help you with? We can discuss finances, housing, academic requirements, or anything else about the Erasmus program."
+
+  utter_happy_to_help:
+  - text: "Great! Let's continue."
+
+  utter_ask_which_country:
+  - text: "Which country are you interested in?"
+
+actions:
+  - action_get_country_info
+  - action_find_universities
+  - action_budget_calculator
+  - action_course_finder
+  - action_practical_checklist
+  - utter_greet
+  - utter_goodbye
+  - utter_iamabot
+  - utter_erasmus_overview
+  - utter_eligibility
+  - utter_application_process
+  - utter_countries_list
+  - utter_language_requirements
+  - utter_duration_options
+  - utter_academics
+  - utter_housing_info
+  - utter_visa_requirements
+  - utter_ask_more_info_country
+  - utter_offer_help_elsewhere
+  - utter_happy_to_help
+  - utter_ask_which_country
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

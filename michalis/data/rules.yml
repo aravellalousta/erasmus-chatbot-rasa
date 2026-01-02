@@ -1,0 +1,89 @@
+version: "3.1"
+rules:
+
+- rule: Say hi back
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- rule: Say goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: Tell a bot challenge
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+- rule: Provide Erasmus overview
+  steps:
+  - intent: ask_erasmus_info
+  - action: utter_erasmus_overview
+
+- rule: Provide eligibility info
+  steps:
+  - intent: ask_eligibility
+  - action: utter_eligibility
+
+- rule: Provide application process info
+  steps:
+  - intent: ask_application_process
+  - action: utter_application_process
+
+- rule: Provide housing info
+  steps:
+  - intent: ask_housing
+  - action: utter_housing_info
+
+- rule: Provide visa requirements info
+  steps:
+  - intent: ask_visa_requirements
+  - action: utter_visa_requirements
+
+- rule: Provide language requirements
+  steps:
+  - intent: ask_language_requirements
+  - action: utter_language_requirements
+
+- rule: Provide duration options
+  steps:
+  - intent: ask_duration
+  - action: utter_duration_options
+
+- rule: Provide academic requirements
+  steps:
+  - intent: ask_academics
+  - action: utter_academics
+
+- rule: Provide checklist for practical questions
+  steps:
+  - intent: ask_practical_info
+  - action: action_practical_checklist
+
+- rule: Handle user denial when not in a story or active loop
+  condition:
+  - active_loop: null
+  steps:
+  - intent: deny
+  - action: utter_offer_help_elsewhere
+
+# Rule for ask_finances when NO country slot is set.
+# This will trigger utter_ask_which_country.
+- rule: Ask for country when finances are asked without it
+  condition:
+  - slot_was_set:
+    - country: null
+  steps:
+  - intent: ask_finances
+  - action: utter_ask_which_country
+
+# Rule for ask_finances when a country slot IS set.
+# This will directly trigger action_budget_calculator.
+- rule: Calculate budget when ask_finances has country
+  condition:
+  - slot_was_set:
+    - country
+  steps:
+  - intent: ask_finances
+  - action: action_budget_calculator

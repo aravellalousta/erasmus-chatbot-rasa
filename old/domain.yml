@@ -1,0 +1,55 @@
+# domain.yml
+# VERSION 8.0 - FINAL
+# This version uses automatic `from_entity` mapping, which is the most
+# direct and reliable method for this use case.
+
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - thank_you
+  - affirm
+  - deny
+  - bot_challenge
+  - ask_cultural_info
+  - find_university
+  - ask_cost_of_living
+  - express_excitement
+  - express_anxiety
+
+entities:
+  - country
+
+slots:
+  country:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: country
+
+responses:
+  utter_greet:
+    - text: "Hello! I'm Alex, your friendly virtual guide for cultural exchange and Erasmus programs. What would you like to know?"
+  utter_goodbye:
+    - text: "Goodbye! Have a great and adventurous day."
+  utter_iamabot:
+    - text: "I am a bot, powered by Rasa. I'm designed to be a helpful and friendly assistant!"
+  utter_happy:
+    - text: "You're welcome! I'm glad I could help."
+  utter_ask_erasmus_topic:
+    - text: "Great! I can tell you about universities, cost of living, or visa information for {country}. What are you most interested in?"
+  utter_ask_what_next:
+    - text: "No problem! What else can I help you with today?"
+  utter_reassure:
+    - text: "It's completely normal to feel that way, but it's also the start of an incredible adventure! What are you most concerned about? Maybe I can help."
+  utter_share_excitement:
+    - text: "That's fantastic! An exchange program is an amazing experience. I'm excited for you!"
+  utter_default:
+    - text: "I'm sorry, I'm not sure how to help with that. My expertise is in cultural information and Erasmus programs for students. You could ask me 'What are the customs in Spain?' or 'Tell me about universities in Germany'."
+
+actions:
+ - action_get_cultural_info
+ - action_find_university
+ - action_get_cost_of_living

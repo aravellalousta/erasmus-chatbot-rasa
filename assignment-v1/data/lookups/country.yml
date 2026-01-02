@@ -1,0 +1,27 @@
+# data/lookups/country.yml
+version: "3.1"
+
+nlu:
+- lookup: country
+  examples: |
+    - Germany
+    - Spain
+    - France
+    - Italy
+    - Netherlands
+    - Sweden
+    - Portugal
+    - Poland
+    - Czech Republic
+    - Austria
+    - Belgium
+    - Denmark
+    - Finland
+    - Ireland
+    - Greece
+    - Iceland
+    - Liechtenstein
+    - North Macedonia
+    - Norway
+    - Serbia
+    - Turkey

@@ -1,0 +1,18 @@
+{
+    "germany": {
+        "engineering": ["Technical University of Munich", "RWTH Aachen", "KIT Karlsruhe"],
+        "business": ["Mannheim Business School", "Frankfurt School", "ESMT Berlin"],
+        "medicine": ["Charité Berlin", "Heidelberg University", "University of Tübingen"],
+        "arts": ["University of the Arts Berlin", "Dresden Academy of Fine Arts"]
+    },
+    "spain": {
+        "business": ["IE Business School", "ESADE", "Universidad Carlos III"],
+        "engineering": ["Polytechnic University of Madrid", "Polytechnic University of Catalonia"],
+        "arts": ["University of Barcelona", "Complutense University Madrid"]
+    },
+    "france": {
+        "business": ["HEC Paris", "INSEAD", "ESSEC"],
+        "engineering": ["École Polytechnique", "CentraleSupélec"],
+        "arts": ["École des Beaux-Arts", "Sorbonne University"]
+    }
+}

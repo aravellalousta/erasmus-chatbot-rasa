@@ -1,0 +1,39 @@
+# tests/test_actions.yml
+version: "3.1"
+
+# Test for custom actions
+stories:
+- story: test_country_info_action_germany
+  steps:
+  - intent: ask_country_info
+    entities:
+    - entity: country
+      value: Germany
+  - action: action_get_country_info
+  - slot_was_set:
+    - country: Germany
+
+- story: test_country_info_action_spain
+  steps:
+  - intent: ask_country_info
+    entities:
+    - entity: country
+      value: Spain
+  - action: action_get_country_info
+  - slot_was_set:
+    - country: Spain
+
+- story: test_country_info_action_unknown
+  steps:
+  - intent: ask_country_info
+    entities:
+    - entity: country
+      value: Unknown Country
+  - action: action_get_country_info
+  - slot_was_set:
+    - country: Unknown Country
+
+- story: test_country_info_no_entity
+  steps:
+  - intent: ask_country_info
+  - action: action_get_country_info

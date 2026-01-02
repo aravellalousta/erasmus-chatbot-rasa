@@ -1,0 +1,63 @@
+# stories.yml
+# VERSION 8.0 - FINAL
+# These stories are simplified to match the new, robust architecture.
+# They do NOT contain `slot_was_set` because the slot filling is now
+# implicit and happens before the policy makes a prediction.
+
+version: "3.1"
+
+stories:
+- story: Proactive path, user accepts
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_cultural_info
+    entities:
+    - country: "Spain"
+  - action: action_get_cultural_info # Action now handles the info + suggestion
+  - intent: affirm
+  - action: utter_ask_erasmus_topic
+  - intent: find_university
+  - action: action_find_university
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: Proactive path, user denies
+  steps:
+  - intent: ask_cultural_info
+    entities:
+    - country: "Germany"
+  - action: action_get_cultural_info
+  - intent: deny
+  - action: utter_ask_what_next
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: User asks multiple questions
+  steps:
+  - intent: ask_cost_of_living
+    entities:
+    - country: "Italy"
+  - action: action_get_cost_of_living
+  - intent: find_university
+    entities:
+    - country: "Italy"
+  - action: action_find_university
+  - intent: thank_you
+  - action: utter_happy
+
+- story: Anxious user path
+  steps:
+  - intent: express_anxiety
+  - action: utter_reassure
+  - intent: thank_you
+  - action: utter_happy
+
+- story: Excited user path
+  steps:
+  - intent: express_excitement
+  - action: utter_share_excitement
+  - intent: find_university
+    entities:
+    - country: "Spain"
+  - action: action_find_university

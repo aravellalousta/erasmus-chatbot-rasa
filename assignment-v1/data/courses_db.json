@@ -1,0 +1,22 @@
+{
+    "engineering": {
+        "germany": ["Mechanical Engineering at TUM", "Automotive Engineering at Stuttgart", "Electrical Engineering at RWTH Aachen"],
+        "netherlands": ["Aerospace Engineering at TU Delft", "Civil Engineering at TU Eindhoven"],
+        "sweden": ["Sustainable Technology at KTH", "Engineering Physics at Chalmers"]
+    },
+    "business": {
+        "france": ["International Business at HEC Paris", "Management at INSEAD"],
+        "spain": ["MBA at IE Business School", "Finance at ESADE"],
+        "netherlands": ["International Business at RSM Rotterdam"]
+    },
+    "computer science": {
+        "germany": ["Informatics at TUM", "Computer Science at KIT"],
+        "netherlands": ["AI at University of Amsterdam", "Data Science at TU Delft"],
+        "sweden": ["Computer Science at KTH", "IT at Chalmers"]
+    },
+    "medicine": {
+        "germany": ["Medicine at Charité Berlin", "Biomedical Sciences at Heidelberg"],
+        "czech republic": ["Medicine at Charles University Prague"],
+        "poland": ["Medicine at Jagiellonian University"]
+    }
+}

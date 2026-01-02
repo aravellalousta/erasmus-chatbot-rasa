@@ -1,0 +1,20 @@
+{
+    "general": [
+        "✅ Apply for Erasmus at your home university",
+        "✅ Get accepted by host university", 
+        "✅ Complete learning agreement",
+        "✅ Arrange accommodation",
+        "✅ Get travel insurance",
+        "✅ Open bank account (if needed)",
+        "✅ Learn basic local phrases",
+        "✅ Connect with other students online",
+        "✅ Pack essential documents",
+        "✅ Plan your budget"
+    ],
+    "country_specific": {
+        "germany": ["✅ Register at local authorities (Anmeldung)", "✅ Get public transport pass", "✅ Learn about recycling rules"],
+        "spain": ["✅ Get NIE number for official procedures", "✅ Learn about siesta culture", "✅ Try local festivals"],
+        "france": ["✅ Get French student ID for discounts", "✅ Learn café etiquette", "✅ Understand strikes (grèves)"],
+        "netherlands": ["✅ Get bike and bike insurance", "✅ Register with municipality", "✅ Learn cycling rules"]
+    }
+}

@@ -1,0 +1,130 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey there
+    - hello
+    - hi
+    - good morning
+    - hey
+    - hello there
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - bye bye
+    - have a nice day
+    - good night
+
+- intent: affirm
+  examples: |
+    - yes
+    - indeed
+    - of course
+    - yep
+
+- intent: deny
+  examples: |
+    - no
+    - never
+    - nope
+    - not really
+
+- intent: ask_erasmus_info
+  examples: |
+    - what is erasmus
+    - tell me about erasmus
+    - erasmus information
+    - what is erasmus plus
+    - explain erasmus program
+
+- intent: ask_eligibility
+  examples: |
+    - am I eligible
+    - can I apply for erasmus
+    - eligibility requirements
+    - who can participate
+    - what are the requirements
+
+- intent: ask_application_process
+  examples: |
+    - how to apply
+    - application process
+    - how do I apply for erasmus
+    - application steps
+    - when to apply
+
+- intent: ask_countries
+  examples: |
+    - which countries
+    - participating countries
+    - where can I study
+    - erasmus destinations
+    - available countries
+
+- intent: ask_country_info
+  examples: |
+    - tell me about [Germany](country)
+    - information about [Spain](country)
+    - [France](country) details
+    - studying in [Italy](country)
+    - what's [Netherlands](country) like
+    - about [Sweden](country)
+
+- intent: ask_funding
+  examples: |
+    - how much money
+    - erasmus funding
+    - financial support
+    - grant amount
+    - scholarship money
+
+- intent: ask_duration
+  examples: |
+    - how long
+    - study duration
+    - time abroad
+    - length of stay
+    - minimum period
+
+- intent: ask_housing
+  examples: |
+    - accommodation
+    - where to live
+    - housing options
+    - student housing
+    - finding accommodation
+
+- intent: ask_visa_requirements
+  examples: |
+    - visa requirements
+    - do I need visa
+    - travel documents
+    - entry requirements
+    - passport needed
+
+- intent: ask_language_requirements
+  examples: |
+    - language requirements
+    - english courses
+    - language level
+    - language support
+    - do I need local language
+
+- intent: ask_academic_requirements
+  examples: |
+    - academic requirements
+    - credits needed
+    - ECTS credits
+    - course requirements
+    - academic standing
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot
+    - are you human
+    - what are you
+    - am I talking to a bot

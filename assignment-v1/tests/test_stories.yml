@@ -1,0 +1,158 @@
+version: "3.1"
+stories:
+- story: test_basic_greeting_flow
+  steps:
+  - user: |
+      hello
+    intent: greet
+  - action: utter_greet
+  - user: |
+      what is erasmus
+    intent: ask_erasmus_info
+  - action: utter_erasmus_overview
+  - user: |
+      goodbye
+    intent: goodbye
+  - action: utter_goodbye
+
+- story: test eligibility and application - AFFIRM PATH
+  steps:
+  - user: |
+      am I eligible for erasmus
+    intent: ask_eligibility
+  - action: utter_eligibility
+  - user: |
+      yes
+    intent: affirm
+  - action: utter_happy_to_help
+  - action: utter_application_process
+
+- story: test eligibility and application - DENY PATH
+  steps:
+  - user: |
+      am I eligible for erasmus
+    intent: ask_eligibility
+  - action: utter_eligibility
+  - user: |
+      no thanks
+    intent: deny
+  - action: utter_offer_help_elsewhere
+
+# --- UPDATED: These tests now reflect the consolidated prompt in utter_countries_list ---
+# The bot no longer says 'utter_ask_for_specific_country' as a separate action here.
+
+- story: test proactive country guidance - AFFIRM PATH
+  steps:
+  - user: |
+      which countries can I study in
+    intent: ask_countries
+  - action: utter_countries_list # This utterance now contains the prompt itself
+  - user: |
+      yep # User responds to the prompt within utter_countries_list
+    intent: affirm
+  - action: utter_ask_which_country # Bot now asks for the specific country name
+  - user: |
+      tell me about Germany
+    intent: ask_country_info
+    entities:
+    - entity: country
+      value: Germany
+  - action: action_get_country_info
+  - slot_was_set:
+    - country: Germany
+  - action: utter_ask_more_info_country
+
+- story: test proactive country guidance - DENY PATH
+  steps:
+  - user: |
+      which countries can I study in
+    intent: ask_countries
+  - action: utter_countries_list # This utterance now contains the prompt itself
+  - user: |
+      no # User responds to the prompt within utter_countries_list
+    intent: deny
+  - action: utter_offer_help_elsewhere
+
+# ------------------------------------------------------------------------------------
+
+- story: test_simple_finance_clarification
+  steps:
+  - user: |
+      how much funding do I get
+    intent: ask_finances
+  - action: utter_ask_which_country
+
+- story: test_bot_challenge
+  steps:
+  - user: |
+      are you a bot
+    intent: bot_challenge
+  - action: utter_iamabot
+
+- story: test_multiple_country_queries
+  steps:
+  - user: |
+      tell me about Spain
+    intent: ask_country_info
+    entities:
+    - entity: country
+      value: Spain
+  - action: action_get_country_info
+  - slot_was_set:
+    - country: Spain
+  - user: |
+      what about France
+    intent: ask_country_info
+    entities:
+    - entity: country
+      value: France
+  - action: action_get_country_info
+  - slot_was_set:
+    - country: France
+
+- story: test user correction flow
+  steps:
+  - user: |
+      Tell me about Spain
+    intent: ask_country_info
+    entities:
+    - country: "Spain"
+  - action: action_get_country_info
+  - user: |
+      Sorry, I meant Italy
+    intent: ask_country_info
+    entities:
+    - country: "Italy"
+  - action: action_get_country_info
+  - slot_was_set:
+    - country: Italy
+
+- story: test user digression with bot challenge
+  steps:
+  - user: |
+      what are the application steps
+    intent: ask_application_process
+  - action: utter_application_process
+  - user: |
+      are you a bot?
+    intent: bot_challenge
+  - action: utter_iamabot
+  - user: |
+      okay, so about the application
+    intent: affirm
+  - action: utter_application_process
+
+- story: test clarification flow for missing country
+  steps:
+  - user: |
+      What are the living expenses?
+    intent: ask_finances
+  - action: utter_ask_which_country
+  - user: |
+      For Germany
+    intent: ask_country_info
+    entities:
+    - country: "Germany"
+  - slot_was_set:
+    - country: Germany
+  - action: action_budget_calculator

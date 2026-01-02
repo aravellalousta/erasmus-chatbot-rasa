@@ -1,0 +1,61 @@
+# tests/test_e2e.yml
+version: "3.1"
+
+# End-to-end conversation tests
+stories:
+- story: complete_erasmus_consultation
+  steps:
+  - user: |
+      Hello, I want to know about Erasmus
+    intent: greet
+  - action: utter_greet
+  - user: |
+      What is Erasmus exactly?
+    intent: ask_erasmus_info
+  - action: utter_erasmus_overview
+  - user: |
+      Am I eligible to apply?
+    intent: ask_eligibility
+  - action: utter_eligibility
+  - user: |
+      Which countries can I choose from?
+    intent: ask_countries
+  - action: utter_countries_list
+  - user: |
+      Tell me more about Germany
+    intent: ask_country_info
+    entities:
+    - entity: country
+      value: Germany
+  - action: action_get_country_info
+  - user: |
+      How much funding will I get?
+    intent: ask_finances  # <-- CORRECTED
+  - action: utter_finances     # <-- CORRECTED
+  - user: |
+      Thanks, goodbye
+    intent: goodbye
+  - action: utter_goodbye
+
+- story: practical_information_flow
+  steps:
+  - user: |
+      I need practical information about studying abroad
+    intent: ask_erasmus_info
+  - action: utter_erasmus_overview
+  - user: |
+      What about accommodation?
+    intent: ask_housing
+  - action: utter_housing_info
+  - user: |
+      Do I need a visa?
+    intent: ask_visa_requirements
+  - action: utter_visa_requirements
+  - user: |
+      Language requirements?
+    intent: ask_language_requirements
+  - action: utter_language_requirements
+  - user: |
+      Academic requirements?
+    intent: ask_academics  # <-- CORRECTED
+  - action: utter_academics    # <-- CORRECTED
